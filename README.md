@@ -38,12 +38,13 @@ npm install
 npm start
 Frontend runs on:http://localhost:3000
 
-## Backend (FastAPI)
-Features
+**Backend (FastAPI)**
+
+**Features:**
 
 REST API for logging interactions
 
-Agent-based processing of text input
+Agent-based processing of interaction text
 
 Returns insights such as:
 
@@ -53,7 +54,7 @@ Follow-up actions
 
 HCP preferences
 
-Tech Stack
+Tech Stack:
 
 Python
 
@@ -61,7 +62,40 @@ FastAPI
 
 Pydantic
 
-## Agent & Tool Logic
+**API Endpoint:**
+POST /log-interaction
+
+**Sample Request:**
+{
+  "input": "I met Dr Ravi and discussed CardioSafe"
+}
+
+**Sample Response:**
+{
+  "status": "success",
+  "response": {
+    "tool_result": "Interaction logged successfully",
+    "sentiment": "Neutral",
+    "follow_up": "Send clinical documents",
+    "hcp_insight": "Doctor prefers evidence-based discussion"
+  }
+}
+
+**Run Backend:**
+cd backend
+python -m uvicorn main:app --host 127.0.0.1 --port 8001
+
+
+**Backend runs on:**
+
+http://localhost:8001
+
+
+**Swagger API Docs:**
+
+http://localhost:8001/docs
+
+ **Agent & Tool Logic**
 
 The backend uses an agent-style orchestration where:
 
@@ -71,7 +105,7 @@ Decisions are made based on content
 
 Tools are executed to generate insights
 
-Implemented Tools:
+**Implemented Tools:**
 
 Interaction Logging
 
@@ -83,7 +117,7 @@ HCP Insight Generation
 
 This design is inspired by LangGraph-style stateful agent workflows.
 
-##End-to-End Flow
+**End-to-End Flow**
 
 User enters interaction text in the frontend
 
@@ -95,7 +129,7 @@ Tools are executed
 
 Structured response is returned and displayed
 
-## Future Enhancements
+ **Future Enhancements**
 
 Integration with real LLMs
 
